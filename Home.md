@@ -1,53 +1,63 @@
-Android Base
+# Android Base
+A base for helping development in Android java.
 
-## Yang disediakan
-
-- [RecyclerView](https://github.com/cyrax1800/androidBase/wiki/Reycler-View)
-- [Permission](Permission)
-- [Retrofit](retrofit)
+## Provides
+- [Check Permission](Permission)
+- [REST API Retrofit](retrofit)
 - [Realm database](realm)
+- [Butterknife](butterknife)
+- [Fast Adapter](fastadapter), inspirated from [Mikepenz,FastAdapter](https://github.com/mikepenz/FastAdapter)
+- [Endless RecyclerView](https://github.com/cyrax1800/androidBase/wiki/Reycler-View)
 
-## Settingan penggunaan
+## PreRequest
+### Import to existed project
+- Copy Base library folder to rootProject.
+- Copy folder assets to your `app/src/main`.
+- Edit Settings.json as your wish.
+- Add dependecies on your Top-level build gradle  
+  Manually adjust the version from your project.
+```gradle
+    buildscript {
+        repositories {
+            jcenter()
+            mavenCentral()
+        }
+        dependencies {
+            classpath "io.realm:realm-gradle-plugin:/*CurrentVersion*/"
+            classpath "com.jakewharton:butterknife-gradle-plugin:/*CurrentVersion*/"
+        }
+    }
+...
+ext {
+    compileSdkVersion = 25
+    buildToolsVersion = '25.0.2'
+    googlePlayServicesVersion = '9.0.2'
+    supportLibraryVersion = '25.1.0'
+    butterKnifeVersion = '8.5.1'
+    retrofitVersion = '2.1.0'
+}
+```
 
-- Copykan folder base pada root project kalian
-- Copykan folder assets pada folder app->src->main kalian.
-- silahkan edit settingan json pada folder assets tersebut.
-- pada gradle project tambahkan pada buildscript kalian  
-  
-    `buildscript {`  
-    `    repositories {`  
-    `        jcenter()`  
-    `        mavenCentral()`  
-    `    }`  
-    `    dependencies {`  
-    `        classpath "io.realm:realm-gradle-plugin://CurrentVersion"`  
-    `        classpath "com.jakewharton:butterknife-gradle-plugin://CurrentVersion"`  
-    `    }`  
-    `}`  
-- serta tambahkan 
+- Add dependecies on app build.gradle
+```gradle
+apply plugin: 'realm-android'
+...
+dependencies {
+    ...
+    compile project(':base')
+    compile "com.android.support:appcompat-v7:${rootProject.supportLibraryVersion}"
+    annotationProcessor "com.jakewharton:butterknife-compiler:${rootProject.butterKnifeVersion}" 
+    ...
+}
+```
 
-    `ext {`  
-    `    compileSdkVersion = 25`  
-    `    buildToolsVersion = "25.0.2"`  
-    `    googlePlayServicesVersion = '9.0.2'`  
-    `    supportLibraryVersion = '25.1.0'`  
-    `    butterKnifeVersion = '8.5.1'`  
-    `    retrofitVersion = '2.1.0'`  
-    `}`
-
-    Sesuaikan dengan versi yang ingin anda gunakan
-
-- Pada gradle app tambahkan  
-  
-    `compile project(':base')`  
-    `compile "com.android.support:appcompat-v7:${rootProject.supportLibraryVersion}"`  
-    `annotationProcessor "com.jakewharton:butterknife-compiler:${rootProject.butterKnifeVersion}"`  
-
-
-## Strutuk folder
-     project-folder
-         app
-            src
-               main
-                   assets
-         base
+## Folder Structure
+```
+├── project-folder/
+│   ├── app
+│   │   ├── src
+│   │   │   ├── main
+│   │   │   │   ├── assets
+│   │   │   │   │   ├── settings.json
+│   ├── base
+``

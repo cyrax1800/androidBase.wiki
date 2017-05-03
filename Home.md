@@ -13,7 +13,22 @@ A base for helping development in Android java.
 ### Import to existed project
 - Copy Base library folder to rootProject.
 - Copy folder assets to your `app/src/main`.
-- Edit Settings.json as your wish.
+- Edit Settings.json as your wish.  
+  `clientId` and `clientSecret` is used with JWT Token
+```json
+{
+    "usingRealmDatabase": false,
+    "realmDatabaseName": "YOUR_DATABASE_NAME",
+    "realmDatabaseSchemaVersion": 0,
+    "usingSharedPreference": false,
+    "sharedPreferenceName": "YOUR_SHARED_PREFERENCE_NAME",
+    "usingRetrofitAPI": false,
+    "retrofitAPIUrl": "YOUR_ROOT_API_URL",
+    "clientID":2, 
+    "clientSecret": "YOUR_SECRET_CLIENT_KEY"
+}
+
+```
 - Add dependecies on your Top-level build gradle  
   Manually adjust the version from your project.
 ```gradle

@@ -15,7 +15,7 @@ A base for helping development in Android java.
 - Copy folder assets to your `app/src/main`.
 - Edit Settings.json as your wish.  
   `clientId` and `clientSecret` is used with JWT Token
-```json
+```JSON
 {
     "usingRealmDatabase": false,
     "realmDatabaseName": "YOUR_DATABASE_NAME",
@@ -24,7 +24,7 @@ A base for helping development in Android java.
     "sharedPreferenceName": "YOUR_SHARED_PREFERENCE_NAME",
     "usingRetrofitAPI": false,
     "retrofitAPIUrl": "YOUR_ROOT_API_URL",
-    "clientID":2, 
+    "clientID":2, //Use for JWT Token
     "clientSecret": "YOUR_SECRET_CLIENT_KEY"
 }
 
@@ -64,6 +64,14 @@ dependencies {
     annotationProcessor "com.jakewharton:butterknife-compiler:${rootProject.butterKnifeVersion}" 
     ...
 }
+```
+- Add Aplication class to AndroidManifext.xml
+```xml
+   ...
+   <application 
+      ...
+      android:name="base.BaseApplication"> <!-- you can use your application and extends BaseApplication -->
+   ...
 ```
 
 ## Folder Structure

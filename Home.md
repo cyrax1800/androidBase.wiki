@@ -13,6 +13,7 @@ A base for helping development in Android java.
 ### Import to existed project
 - Copy Base library folder to rootProject.
 - Copy folder assets to your `app/src/main`.
+- Edit `settings.gradle` by adding `include ':base'`
 - Edit Settings.json as your wish.  
   `clientId` and `clientSecret` is used with JWT Token
 ```JSON
